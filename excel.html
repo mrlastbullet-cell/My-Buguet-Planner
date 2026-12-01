@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excel ဖိုင်ထုတ်ရန် · ငွေစာရင်း</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EEF3F1;--surface:#fff;--ink:#12302F;--mute:#5B706D;--line:#D3DFDB;--brand:#12302F}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif}main{max-width:620px;margin:0 auto;padding:24px 16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}h1{font-size:1.35rem;margin:0 0 8px}p{color:var(--mute)}button,a{font:inherit}button{width:100%;min-height:48px;border:0;border-radius:9px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}a{display:inline-block;margin-top:14px;color:var(--ink)}#status{min-height:1.5em;margin-bottom:0}.hint{font-size:.88rem}
+</style>
+</head>
+<body>
+<main><section class="card">
+<h1>Excel ဖိုင်ထုတ်ရန်</h1>
+<p>ငွေစာရင်းနှင့် အကြွေးစာရင်းကို Excel ဖွင့်နိုင်သော workbook (.xls) အဖြစ် ထုတ်ယူပါမည်။ ဝင်ငွေ၊ ထွက်ငွေနှင့် အကြွေးစာရင်းတို့ကို worksheet သီးခြားစီ ထည့်ပေးထားသည်။</p>
+<button id="export" type="button">Excel ဖိုင် ဒေါင်းလုဒ်လုပ်ရန်</button>
+<p id="status" role="status" aria-live="polite"></p>
+<p class="hint">စာရင်းမတွေ့ပါက မူလ ငွေစာရင်းစာမျက်နှာကို အရင်ဖွင့်ထားကြောင်း စစ်ဆေးပါ။ ဒေတာများသည် ဤ browser ၏ local storage ထဲд хадгалагдана.</p>
+<a href="./">← ငွေစာ账စာမျက်နှာသို့ ပြန်ရန်</a>
+</section></main>
+<script>
+(() => {
+  'use strict';
+  const read = key => { try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const xml = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
+  const textCell = value => `<Cell><Data ss:Type="String">${xml(value)}</Data></Cell>`;
+  const numCell = value => `<Cell><Data ss:Type="Number">${Number(value) || 0}</Data></Cell>`;
+  const row = cells => `<Row>${cells.join('')}</Row>`;
+  const sheet = (name, rows) => `<Worksheet ss:Name="${xml(name)}"><Table>${rows.join('')}</Table></Worksheet>`;
+  const workbook = (transactions, debts) => {
+    const txRows = [row(['ရက်စွဲ','အမျိုးအစား','အမျိုးအစားခွဲ','ပမာဏ (ကျပ်)','မှတ်ချက်'].map(textCell))];
+    [...transactions].sort((a,b) => String(a.date || '').localeCompare(String(b.date || ''))).forEach(item => {
+      txRows.push(row([textCell(item.date || ''),textCell(item.type === 'in' ? 'ဝင်ငွေ' : 'ထွက်ငွေ'),textCell(item.cat || ''),numCell(item.amount),textCell(item.note || '')]));
+    });
+    const debtRows = [row(['အမည်','အမျိုးအစား','ရက်စွဲ','စုစုပေါင်း (ကျပ်)','ပေးပြီး/ရပြီး (ကျပ်)','ကျန်ငွေ (ကျပ်)','လစဉ်ပေးငွေ (ကျပ်)','လအရေအတွက်','မှတ်ချက်'].map(textCell))];
+    [...debts].sort((a,b) => String(a.date || '').localeCompare(String(b.date || ''))).forEach(debt => {
+      const amount = Number(debt.amount) || 0, paid = Number(debt.paid) || 0;
+      debtRows.push(row([textCell(debt.name || ''),textCell(debt.dir === 'lend' ? 'ရရန်' : 'ပေးရန်'),textCell(debt.date || ''),numCell(amount),numCell(paid),numCell(Math.max(0,amount-paid)),numCell(debt.monthly),numCell(debt.months),textCell(debt.note || '')]));
+    });
+    return `<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" xmlns:html="http://www.w3.org/TR/REC-html40">${sheet('ငွေစာရင်း',txRows)}${sheet('အကြွေးစာရင်း',debtRows)}</Workbook>`;
+  };
+  document.getElementById('export').addEventListener('click', () => {
+    const transactions = read('mmk-ledger-v1'), debts = read('mmk-debts-v1');
+    if (!transactions.length && !debts.length) {
+      document.getElementById('status').textContent = 'ထုတ်ယူရန် စာရင်းမတွေ့ပါ။ ငွေစာရင်းစာမျက်နှာရှိ မှတ်တမ်းများကို စစ်ဆေးပါ။';
+      return;
+    }
+    const blob = new Blob(['\ufeff',workbook(transactions,debts)], {type:'application/vnd.ms-excel;charset=utf-8'});
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    const date = new Date().toISOString().slice(0,10);
+    a.href = url; a.download = `ငွေစာရင်း-${date}.xls`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    document.getElementById('status').textContent = 'Excel ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပြီးပါပြီ။';
+  });
+})();
+</script>
+</body>
+</html>
