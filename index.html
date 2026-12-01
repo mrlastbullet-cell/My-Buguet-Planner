@@ -1,63 +1,450 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f766e">
-  <title>ကိုယ်ပိုင် ငွေစာရင်း</title>
-  <style>
-    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#17212b;background:#f3f6f7}*{box-sizing:border-box}body{margin:0}header{background:#0f766e;color:#fff;padding:22px max(18px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:1.35rem;margin:0}header p{margin:5px 0 0;color:#d5f5ee;font-size:.9rem}.wrap{max-width:1100px;margin:22px auto;padding:0 16px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}.card,.panel{background:#fff;border:1px solid #e1e8e9;border-radius:14px;padding:17px;box-shadow:0 3px 12px #163a3a0a}.card small{color:#5d6b73}.card strong{display:block;font-size:1.2rem;margin-top:8px;overflow-wrap:anywhere}.positive{color:#087f5b}.negative{color:#c0392b}.tabs,.top-actions,.actions{display:flex;gap:8px;flex-wrap:wrap}.tabs{margin:0 0 14px}.btn,.tab{border:0;border-radius:8px;background:#0f766e;color:#fff;padding:10px 14px;font:inherit;cursor:pointer}.secondary{background:#e8f2f1;color:#145b55}.tab.active{background:#0f766e;color:#fff}.panel h2{font-size:1.08rem;margin:0 0 14px}.hidden{display:none!important}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:.88rem;color:#40535a}input,select{width:100%;border:1px solid #cbd6d8;border-radius:8px;padding:10px;background:#fff;color:inherit;font:inherit}.actions{margin-top:13px}.list{display:grid;gap:9px;margin-top:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #e5ebec;border-radius:10px}.row-main{min-width:0}.row-main strong,.row-main small{display:block;overflow-wrap:anywhere}.row-main small{color:#67777d;margin-top:4px}.amount{font-weight:700;white-space:nowrap}.empty,.foot{text-align:center;color:#718087;padding:15px}.month-picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.month-picker input{width:auto}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:right;padding:10px;border-bottom:1px solid #e5ebec;white-space:nowrap}th:first-child,td:first-child{text-align:left}thead{background:#f4f8f8}tfoot{font-weight:700;background:#f8fafb}.hint{background:#eff8f6;padding:10px 12px;border-radius:9px;color:#315b56;font-size:.9rem;margin:0 0 12px}.foot{font-size:.82rem;margin-top:20px}@media(max-width:650px){.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.row{align-items:flex-start;flex-wrap:wrap}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ငွေစာရင်း</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F1;--surface:#fff;--ink:#12302F;--mute:#5B706D;--line:#D3DFDB;--in:#16795F;--out:#B03A5B;--brand:#12302F;--onbrand:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A19;--surface:#162624;--ink:#E4EEEB;--mute:#93A8A4;--line:#27403C;--in:#4FC2A3;--out:#EF8AA3;--brand:#4FC2A3;--onbrand:#0E1A19;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1A19;--surface:#162624;--ink:#E4EEEB;--mute:#93A8A4;--line:#27403C;--in:#4FC2A3;--out:#EF8AA3;--brand:#4FC2A3;--onbrand:#0E1A19;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Myanmar","Padauk","Myanmar Text",system-ui,sans-serif;line-height:1.75}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:1.5rem;margin:0;font-weight:800}
+h2{font-size:1.05rem;margin:0 0 10px;font-weight:600}
+input,select,button{font:inherit;color:inherit}
+input,select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:44px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.balance{margin:18px 0;padding:22px 20px;border-radius:16px;background:var(--brand);color:var(--onbrand)}
+.balance small{opacity:.8}
+.big{font-size:clamp(2rem,9vw,3rem);font-weight:800;line-height:1.3;word-break:break-all}
+.split{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:12px 0;background:rgba(255,255,255,.25)}
+.split i{display:block;height:100%}
+.split .a{background:#7FE3C4}.split .b{background:#FF9DB5}
+.row2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.seg button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-weight:600}
+.seg button[aria-pressed="true"].o{background:var(--out);border-color:var(--out);color:#fff}
+.seg button[aria-pressed="true"].i{background:var(--in);border-color:var(--in);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+label{display:block;font-size:.85rem;color:var(--mute);margin-bottom:2px}
+.btn{min-height:44px;padding:8px 18px;border-radius:8px;border:0;background:var(--brand);color:var(--onbrand);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.msg{min-height:1.5em;color:var(--out);font-size:.9rem;margin:6px 0 0}
+.cat{display:grid;grid-template-columns:7.5rem 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:.92rem}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--out)}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.amt{font-weight:600;text-align:right}
+.in{color:var(--in)}.out{color:var(--out)}
+.sub{color:var(--mute);font-size:.85rem}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.acts button{background:none;border:0;color:var(--mute);cursor:pointer;min-height:36px;padding:0 6px;text-decoration:underline}
+.empty{color:var(--mute);padding:8px 0}
+textarea{width:100%;min-height:140px;margin-top:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:.8rem}
+.dseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.dseg button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-weight:600}
+.dseg button[aria-pressed="true"].o{background:var(--out);border-color:var(--out);color:#fff}
+.dseg button[aria-pressed="true"].i{background:var(--in);border-color:var(--in);color:#fff}
+.acts{flex-wrap:wrap;align-items:center}
+.acts .pay{width:7rem;min-height:36px}
+#dList{margin-top:14px}
+.sub.od{color:var(--out);font-weight:600}
+.bseg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.bseg button[aria-pressed="true"].d{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.bseg button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:transparent;cursor:pointer;font-weight:600}
+.bseg button[aria-pressed="true"].o{background:var(--out);border-color:var(--out);color:#fff}
+.bseg button[aria-pressed="true"].i{background:var(--in);border-color:var(--in);color:#fff}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:4px 0 12px}
+.stack i{display:block;height:100%}
+#bkList li{display:grid;grid-template-columns:14px 1fr auto 6rem;align-items:center;gap:10px;padding:8px 0}
+#bkList li.empty{display:block}
+#bkList .sw{display:block;width:12px;height:12px;border-radius:3px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpis small{display:block;color:var(--mute);font-size:.8rem;line-height:1.5}
+.kpis b{font-size:1.1rem}
+.trend{display:flex;gap:10px;margin-top:10px}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tbars{display:flex;gap:3px;align-items:flex-end;height:100px;justify-content:center;width:100%}
+.tbars i{display:block;width:40%;max-width:22px;border-radius:3px 3px 0 0;min-height:2px}
+.tbars .a{background:var(--in)}.tbars .b{background:var(--out)}
+.tcol span{font-size:.75rem;color:var(--mute);line-height:1.2rem}
+.tcol.cur span{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:14px;font-size:.8rem;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+@media (max-width:460px){.grid{grid-template-columns:1fr}.cat{grid-template-columns:6rem 1fr auto}}
+</style>
 </head>
 <body>
-  <header><div><h1>ကိုယ်ပိုင် ငွေစာရင်း</h1><p>ဝင်ငွေ၊ အသုံးစရိတ်၊ အကြွေးနှင့် အရစ်ကျကို မှတ်တမ်းတင်ပါ။</p></div><div class="top-actions"><button class="btn secondary" id="exportBtn" type="button">ဒေတာထုတ်ရန်</button><label class="btn secondary" for="importFile">ဒေတာသွင်းရန်</label><input id="importFile" type="file" accept="application/json,.json" hidden></div></header>
-  <main class="wrap">
-    <section class="panel" style="margin-bottom:18px"><h2>လအလိုက် အကျဉ်းချုပ်</h2><div class="month-picker"><label for="summaryMonth">ကြည့်ရှုမည့်လ</label><input id="summaryMonth" type="month"></div><section class="cards"><div class="card"><small>လက်ကျန်ငွေ (ရွေးထားသောလ)</small><strong id="balance">0 MMK</strong></div><div class="card"><small>ဝင်ငွေ (ရွေးထားသောလ)</small><strong class="positive" id="incomeTotal">0 MMK</strong></div><div class="card"><small>အသုံးစရိတ် (ရွေးထားသောလ)</small><strong class="negative" id="expenseTotal">0 MMK</strong></div></section><h2>လတိုင်း၏ ဝင်ငွေ၊ အသုံးစရိတ်နှင့် လက်ကျန်</h2><div class="table-wrap"><table aria-label="လအလိုက် ငွေစာရင်းအကျဉ်းချုပ်"><thead><tr><th>လ</th><th>ဝင်ငွေ</th><th>အသုံးစရိတ်</th><th>လက်ကျန်</th></tr></thead><tbody id="monthlySummary"></tbody><tfoot id="monthlyTotals"></tfoot></table></div><div id="monthlyEmpty" class="empty hidden">လစဉ်စာရင်း မရှိသေးပါ။</div></section>
-    <nav class="tabs"><button class="tab active" data-tab="transactions">အဝင် / အထွက်</button><button class="tab" data-tab="debts">အကြွေး / အရစ်ကျ</button></nav>
-    <section id="transactions" class="panel"><h2>ငွေဝင် / ငွေထွက် အသစ်ထည့်ရန်</h2><form id="transactionForm"><div class="form-grid"><div class="field"><label for="txType">အမျိုးအစား</label><select id="txType" required><option value="income">ဝင်ငွေ</option><option value="expense">အသုံးစရိတ်</option></select></div><div class="field"><label for="txAmount">ငွေပမာဏ (MMK)</label><input id="txAmount" type="number" min="0.01" step="0.01" required placeholder="ဥပမာ - 15000"></div><div class="field"><label for="txCategory">အကြောင်းအရာ / အမျိုးအစား</label><input id="txCategory" maxlength="60" required placeholder="လစာ၊ အစားအသောက် စသည်"></div><div class="field"><label for="txDate">ရက်စွဲ</label><input id="txDate" type="date" required></div><div class="field full"><label for="txNote">မှတ်ချက် (မဖြစ်မနေမဟုတ်ပါ)</label><input id="txNote" maxlength="160"></div></div><div class="actions"><button class="btn" type="submit">စာရင်းသွင်းရန်</button></div></form><h2 style="margin-top:24px">ရွေးထားသောလ၏ မှတ်တမ်းများ</h2><div id="transactionList" class="list"></div></section>
-    <section id="debts" class="panel hidden"><p class="hint">ချေးယူသည့်အကြွေးကို ထည့်လျှင် ဝင်ငွေအဖြစ်၊ သူတစ်ပါးကို ချေးပေးသည့်ငွေကို အသုံးစရိတ်အဖြစ် မှတ်တမ်းတင်ပါမည်။</p><h2>အကြွေး / အရစ်ကျ အသစ်ထည့်ရန်</h2><form id="debtForm"><div class="form-grid"><div class="field"><label for="debtType">အမျိုးအစား</label><select id="debtType" required><option value="owe">ကိုယ်က ပြန်ဆပ်ရမည်</option><option value="lent">ကိုယ်က ပြန်ရရန်</option></select></div><div class="field"><label for="debtAmount">စုစုပေါင်းငွေ (MMK)</label><input id="debtAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label for="debtName">လူ / အဖွဲ့အစည်း / ပစ္စည်း</label><input id="debtName" maxlength="80" required></div><div class="field"><label for="debtDue">နောက်ဆုံးရက် (မဖြစ်မနေမဟုတ်ပါ)</label><input id="debtDue" type="date"></div><div class="field full"><label for="debtNote">မှတ်ချက်</label><input id="debtNote" maxlength="160"></div></div><div class="actions"><button class="btn" type="submit">အကြွေးစာရင်းသွင်းရန်</button></div></form><h2 style="margin-top:24px">အကြွေးစာရင်း</h2><div id="debtList" class="list"></div></section>
-    <p class="foot">ဤစာမျက်နှာ၏ ဒေတာများကို ဤ browser ၏ local storage ထဲတွင်သာ သိမ်းထားသည်။ အရေးကြီးဒေတာများကို JSON backup အဖြစ် ထုတ်ယူသိမ်းဆည်းပါ။</p>
-  </main>
+<main>
+<header>
+  <h1>ငွေစာရင်း</h1>
+  <div><label for="month">လ ရွေးရန်</label><input type="month" id="month"></div>
+</header>
+
+<section class="balance" aria-live="polite">
+  <small>ဤလ၏ လက်ကျန်ငွေ</small>
+  <div class="big" id="bal">0 ကျပ်</div>
+  <div class="split"><i class="a" id="barIn"></i><i class="b" id="barOut"></i></div>
+  <div class="row2"><span>ဝင်ငွေ <b id="inc">0 ကျပ်</b></span><span>ထွက်ငွေ <b id="exp">0 ကျပ်</b></span></div>
+</section>
+
+<section class="panel">
+  <h2>ခြုံငုံကြည့်ရန် (Dashboard)</h2>
+  <div class="kpis">
+    <div><small>ပျမ်းမျှ နေ့စဉ်ထွက်ငွေ</small><b id="kAvg">-</b></div>
+    <div><small>စုဆောင်းနှုန်း (ဝင်ငွေထဲမှ)</small><b id="kSave">-</b></div>
+    <div><small>အများဆုံးသုံးသည့် အမျိုးအစား</small><b id="kTop">-</b></div>
+    <div><small>ပြီးခဲ့သည့်လထက် ထွက်ငွေ</small><b id="kCmp">-</b></div>
+  </div>
+  <div class="trend" id="trend" role="img" aria-label="ပြီးခဲ့သည့် ၆ လ ဝင်ငွေ၊ ထွက်ငွေ နှိုင်းယှဉ်ဇယား"></div>
+  <div class="legend"><span><i style="background:var(--in)"></i>ဝင်ငွေ</span><span><i style="background:var(--out)"></i>ထွက်ငွေ</span></div>
+</section>
+
+<section class="panel">
+  <h2>အကြောင်းအရာအလိုက် ခွဲကြည့်ရန်</h2>
+  <div class="bseg" role="group" aria-label="ဝင်ငွေ သို့မဟုတ် ထွက်ငွေ">
+    <button type="button" class="o" data-b="out" aria-pressed="true">ထွက်ငွေ</button>
+    <button type="button" class="i" data-b="in" aria-pressed="false">ဝင်ငွေ</button>
+    <button type="button" class="d" data-b="debt" aria-pressed="false">အကြွေး</button>
+  </div>
+  <div class="stack" id="bkBar" role="img" aria-label="အမျိုးအစားအလိုက် အချိုး"></div>
+  <ul id="bkList"></ul>
+  <p class="sub" id="bkTot" style="margin:8px 0 0"></p>
+</section>
+
+<section class="panel">
+  <h2 id="formTitle">မှတ်တမ်းအသစ်</h2>
+  <form id="f" novalidate>
+    <div class="seg" role="group" aria-label="အမျိုးအစား">
+      <button type="button" class="o" data-t="out" aria-pressed="true">ထွက်ငွေ</button>
+      <button type="button" class="i" data-t="in" aria-pressed="false">ဝင်ငွေ</button>
+    </div>
+    <div class="grid">
+      <div><label for="amount">ပမာဏ (ကျပ်)</label><input id="amount" inputmode="numeric" placeholder="ဥပမာ 15000"></div>
+      <div><label for="date">ရက်စွဲ</label><input type="date" id="date"></div>
+      <div><label for="cat">အမျိုးအစားခွဲ</label><select id="cat"></select></div>
+      <div><label for="note">မှတ်ချက်</label><input id="note" maxlength="80" placeholder="မထည့်လည်းရ"></div>
+      <div class="full"><label for="newCat">အမျိုးအစားအသစ် ထည့်ရန် (အပေါ်မှာ ရွေးထားတဲ့ ဝင်ငွေ/ထွက်ငွေအတွက်)</label>
+        <div style="display:flex;gap:8px"><input id="newCat" maxlength="20" placeholder="ဥပမာ ဘုန်းကြီးလှူ"><button type="button" class="btn ghost" id="addCat">ထည့်မည်</button></div></div>
+    </div>
+    <p class="msg" id="msg" role="alert"></p>
+    <div class="row2" style="justify-content:flex-start">
+      <button class="btn" id="save">သိမ်းမည်</button>
+      <button type="button" class="btn ghost" id="cancel" hidden>မပြင်တော့ပါ</button>
+    </div>
+  </form>
+</section>
+
+<div id="cats" hidden></div>
+
+<section class="panel">
+  <h2>မှတ်တမ်းများ</h2>
+  <ul id="list"></ul>
+</section>
+
+<section class="panel">
+  <h2>အကြွေးစာရင်း</h2>
+  <div class="row2"><span>ရရန် စုစုပေါင်း <b class="in" id="dIn">0 ကျပ်</b></span><span>ပေးရန် စုစုပေါင်း <b class="out" id="dOut">0 ကျပ်</b></span></div>
+  <form id="df" novalidate>
+    <div class="dseg" role="group" aria-label="အကြွေးအမျိုးအစား">
+      <button type="button" class="i" data-d="lend" aria-pressed="true">ရရန်ရှိ (သူများက ငါ့ကို)</button>
+      <button type="button" class="o" data-d="borrow" aria-pressed="false">ပေးရန်ရှိ (ငါက သူများကို)</button>
+    </div>
+    <div class="grid">
+      <div><label for="dName">အမည်</label><input id="dName" maxlength="40"></div>
+      <div><label for="dAmount">ပမာဏ (ကျပ်)</label><input id="dAmount" inputmode="numeric"></div>
+      <div><label for="dDate">ရက်စွဲ</label><input type="date" id="dDate"></div>
+      <div><label for="dNote">မှတ်ချက်</label><input id="dNote" maxlength="80" placeholder="မထည့်လည်းရ"></div>
+      <div><label for="dMonths">လစဉ်ပေးရမည့် လအရေအတွက်</label><input id="dMonths" inputmode="numeric" placeholder="အရစ်ကျ မဟုတ်ရင် မဖြည့်ပါ"></div>
+      <div><label for="dMonthly">လစဉ်ပေးငွေ (ကျပ်)</label><input id="dMonthly" inputmode="numeric" placeholder="မဖြည့်ရင် အလိုအလျောက်တွက်မည်"></div>
+      <div class="full sub">အရစ်ကျ အကြွေးဆိုရင် အပေါ်က ရက်စွဲရဲ့ လကနေ စပေးရမယ်လို့ သတ်မှတ်ပါမည်။ လအရေအတွက် (သို့) လစဉ်ပေးငွေ တစ်ခုခု ဖြည့်ရင် လုံလောက်ပါတယ်။</div>
+    </div>
+    <p class="msg" id="dMsg" role="alert"></p>
+    <button class="btn">အကြွေး သိမ်းမည်</button>
+  </form>
+  <ul id="dList"></ul>
+</section>
+
+<section class="panel">
+  <h2>ဝင်ငွေ/ထွက်ငွေ စာရင်းကို ကူးယူရန်</h2>
+  <p class="sub" style="margin:0 0 10px">CSV စာသားကို ကူးပြီး Excel သို့မဟုတ် Google Sheets ထဲ paste လုပ်နိုင်သည်။</p>
+  <button class="btn ghost" id="csvBtn">CSV ပြမည်</button>
+  <textarea id="csv" hidden readonly aria-label="CSV"></textarea>
+</section>
+</main>
+
 <script>
-(() => {
-  'use strict';
-  const KEY = 'my-budget-planner-v1';
-  const $ = id => document.getElementById(id);
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-  const money = n => `${new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(Number(n)||0)} MMK`;
-  const safe = text => {const e=document.createElement('span');e.textContent=text??'';return e.innerHTML};
-  const dateText = s => s ? new Date(`${s}T00:00:00`).toLocaleDateString('my-MM') : '';
-  const monthText = k => {const [y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('my-MM',{year:'numeric',month:'long'})};
-  function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');return{transactions:Array.isArray(s.transactions)?s.transactions:[],debts:Array.isArray(s.debts)?s.debts:[]}}catch{return{transactions:[],debts:[]}}}
-  let state=load(); $('txDate').value=today; $('summaryMonth').value=today.slice(0,7);
-  const id=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(16).slice(2)}`;
-  function addTx(type,amount,category,date,note=''){state.transactions.push({id:id(),type,amount:Number(amount),category,date,note})}
-  function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-  function render(){
-    const selectedMonth=$('summaryMonth').value||today.slice(0,7);
-    const txs=state.transactions.filter(t=>t&&typeof t.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&Number.isFinite(Number(t.amount)));
-    const monthly=new Map(); for(const t of txs){const k=t.date.slice(0,7);if(!monthly.has(k))monthly.set(k,{income:0,expense:0});if(t.type==='income')monthly.get(k).income+=Number(t.amount);else if(t.type==='expense')monthly.get(k).expense+=Number(t.amount)}
-    const selected=monthly.get(selectedMonth)||{income:0,expense:0};$('balance').textContent=money(selected.income-selected.expense);$('incomeTotal').textContent=money(selected.income);$('expenseTotal').textContent=money(selected.expense);
-    const months=[...monthly.keys()].sort((a,b)=>b.localeCompare(a));$('monthlyEmpty').classList.toggle('hidden',months.length>0);
-    $('monthlySummary').innerHTML=months.map(k=>{const t=monthly.get(k);return `<tr><td>${safe(monthText(k))}</td><td class="positive">${money(t.income)}</td><td class="negative">${money(t.expense)}</td><td>${money(t.income-t.expense)}</td></tr>`}).join('');
-    const income=[...monthly.values()].reduce((s,x)=>s+x.income,0),expenses=[...monthly.values()].reduce((s,x)=>s+x.expense,0);
-    $('monthlyTotals').innerHTML=months.length?`<tr><th>စုစုပေါင်း</th><td class="positive">${money(income)}</td><td class="negative">${money(expenses)}</td><td>${money(income-expenses)}</td></tr>`:'';
-    const visible=txs.filter(t=>t.date.slice(0,7)===selectedMonth).sort((a,b)=>b.date.localeCompare(a.date));
-    $('transactionList').innerHTML=visible.length?visible.map(t=>`<article class="row"><div class="row-main"><strong>${safe(t.category)}</strong><small>${dateText(t.date)}${t.note?` · ${safe(t.note)}`:''}</small></div><div class="amount ${t.type==='income'?'positive':'negative'}">${t.type==='income'?'+':'−'}${money(t.amount)}</div><button class="btn secondary" data-delete-tx="${safe(t.id)}" type="button">ဖျက်ရန်</button></article>`).join(''):'<div class="empty">ဤလအတွက် မှတ်တမ်း မရှိသေးပါ။</div>';
-    $('debtList').innerHTML=state.debts.length?[...state.debts].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(d=>{const rem=Math.max(0,Number(d.amount)-Number(d.paid||0));const label=d.type==='owe'?'ကိုယ်က ဆပ်ရန်':'ကိုယ်က ပြန်ရရန်';return `<article class="row"><div class="row-main"><strong>${safe(d.name)} · ${label}</strong><small>စုစုပေါင်း ${money(d.amount)} · ပေးပြီး/ရပြီး ${money(d.paid||0)}${d.due?` · နောက်ဆုံးရက် ${dateText(d.due)}`:''}${d.note?` · ${safe(d.note)}`:''}</small><small><b>ကျန်ငွေ: ${money(rem)}</b></small>${rem>0?`<form class="inline-pay" data-pay-form="${safe(d.id)}"><input aria-label="ပေးချေမည့်ငွေပမာဏ" type="number" name="amount" min="0.01" max="${rem}" step="0.01" required placeholder="ငွေပမာဏ"><button class="btn" type="submit">ပေးချေ</button></form>`:'<span class="positive">ပြည့်စုံပါပြီ</span>'}</div><button class="btn secondary" data-delete-debt="${safe(d.id)}" type="button">ဖျက်ရန်</button></article>`}).join(''):'<div class="empty">အကြွေးစာရင်း မရှိသေးပါ။</div>';
+const $ = s => document.querySelector(s);
+const KEY = 'mmk-ledger-v1';
+const CATS = {
+  out: ['စားသောက်ခ','ခရီးစရိတ်','အိမ်စရိတ်','ကျန်းမာရေး','ဈေးဝယ်','အခြား'],
+  in: ['လစာ','ရောင်းရငွေ','ဆုကြေးငွေ','အခြား']
+};
+let items = [], type = 'out', editId = null, armed = null;
+const BASE = { out: CATS.out.length, in: CATS.in.length }, CKEY = 'mmk-cats-v1';
+try { const c = JSON.parse(localStorage.getItem(CKEY) || '{}'); ['out','in'].forEach(t => (Array.isArray(c[t]) ? c[t] : []).forEach(n => { if (typeof n === 'string' && n && !CATS[t].includes(n)) CATS[t].push(n); })); } catch(e){}
+function saveCats(){ try { localStorage.setItem(CKEY, JSON.stringify({ out: CATS.out.slice(BASE.out), in: CATS.in.slice(BASE.in) })); } catch(e){} }
+
+function load(){ try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e){} }
+const pad = n => String(n).padStart(2,'0');
+const todayStr = () => { const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const fmt = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US') + ' ကျပ်';
+const sum = (l,t) => l.filter(i => i.type === t).reduce((a,i) => a + i.amount, 0);
+
+function fillCats(sel){
+  $('#cat').innerHTML = '';
+  CATS[type].forEach(c => { const o = document.createElement('option'); o.value = o.textContent = c; $('#cat').appendChild(o); });
+  if (sel) $('#cat').value = sel;
+}
+function setType(t, sel){
+  type = t;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t));
+  fillCats(sel);
+}
+function resetForm(){
+  editId = null; $('#amount').value = ''; $('#note').value = ''; $('#date').value = todayStr();
+  $('#formTitle').textContent = 'မှတ်တမ်းအသစ်'; $('#save').textContent = 'သိမ်းမည်'; $('#cancel').hidden = true; $('#msg').textContent = '';
+  setType(type);
+}
+
+function render(){
+  const m = $('#month').value;
+  const list = items.filter(i => i.date.startsWith(m)).sort((a,b) => b.date.localeCompare(a.date) || b.id - a.id);
+  const inc = sum(list,'in'), out = sum(list,'out'), tot = inc + out;
+  $('#bal').textContent = fmt(inc - out);
+  $('#bal').style.color = '';
+  $('#inc').textContent = fmt(inc); $('#exp').textContent = fmt(out);
+  $('#barIn').style.width = tot ? (inc / tot * 100) + '%' : '0';
+  $('#barOut').style.width = tot ? (out / tot * 100) + '%' : '0';
+
+  const by = {};
+  list.filter(i => i.type === 'out').forEach(i => by[i.cat] = (by[i.cat] || 0) + i.amount);
+  const rows = Object.entries(by).sort((a,b) => b[1] - a[1]);
+  const box = $('#cats'); box.innerHTML = '';
+  if (!rows.length) box.innerHTML = '<p class="empty">ဤလအတွက် ထွက်ငွေ မရှိသေးပါ။</p>';
+  rows.forEach(([c,v]) => {
+    const d = document.createElement('div'); d.className = 'cat';
+    const a = document.createElement('span'); a.textContent = c;
+    const t = document.createElement('div'); t.className = 'track';
+    const i = document.createElement('i'); i.style.width = (v / out * 100) + '%'; t.appendChild(i);
+    const n = document.createElement('span'); n.textContent = fmt(v);
+    d.append(a, t, n); box.appendChild(d);
+  });
+
+  const ul = $('#list'); ul.innerHTML = '';
+  if (!list.length) ul.innerHTML = '<li class="empty">ဤလအတွက် မှတ်တမ်း မရှိသေးပါ။ အပေါ်က ပုံစံမှာ ထည့်ပါ။</li>';
+  list.forEach(it => {
+    const li = document.createElement('li');
+    const l = document.createElement('div');
+    l.textContent = it.cat;
+    const s = document.createElement('div'); s.className = 'sub'; s.textContent = it.date + (it.note ? ' · ' + it.note : '');
+    l.appendChild(s);
+    const r = document.createElement('div'); r.className = 'amt ' + it.type;
+    r.textContent = (it.type === 'in' ? '+' : '−') + it.amount.toLocaleString('en-US');
+    const acts = document.createElement('div'); acts.className = 'acts'; acts.style.gridColumn = '1/-1';
+    const e = document.createElement('button'); e.textContent = 'ပြင်မည်'; e.onclick = () => startEdit(it.id);
+    const d = document.createElement('button'); d.textContent = armed === it.id ? 'သေချာပါသလား? ဖျက်မည်' : 'ဖျက်မည်';
+    d.onclick = () => { if (armed === it.id){ items = items.filter(x => x.id !== it.id); armed = null; save(); render(); } else { armed = it.id; render(); } };
+    acts.append(e, d);
+    li.append(l, r, acts); ul.appendChild(li);
+  });
+  $('#csv').value = toCSV();
+  renderDash(); renderBreak();
+}
+
+function renderDash(){
+  if (!$('#month').value) return;
+  const [y, mo] = $('#month').value.split('-').map(Number);
+  const ym = (yy, mm) => yy + '-' + pad(mm);
+  const data = [];
+  for (let k = 5; k >= 0; k--){
+    const d = new Date(y, mo - 1 - k, 1), key = ym(d.getFullYear(), d.getMonth() + 1);
+    const l = items.filter(i => i.date.startsWith(key));
+    data.push({ m: d.getMonth() + 1, inc: sum(l,'in'), out: sum(l,'out') });
   }
-  $('summaryMonth').addEventListener('change',render);
-  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('transactions').classList.toggle('hidden',b.dataset.tab!=='transactions');$('debts').classList.toggle('hidden',b.dataset.tab!=='debts')}));
-  $('transactionForm').addEventListener('submit',e=>{e.preventDefault();addTx($('txType').value,$('txAmount').value,$('txCategory').value.trim(),$('txDate').value,$('txNote').value.trim());e.target.reset();$('txDate').value=today;save()});
-  $('debtForm').addEventListener('submit',e=>{e.preventDefault();const type=$('debtType').value,amount=Number($('debtAmount').value),name=$('debtName').value.trim();state.debts.push({id:id(),type,amount,paid:0,name,due:$('debtDue').value,note:$('debtNote').value.trim()});addTx(type==='owe'?'income':'expense',amount,`${type==='owe'?'ချေးယူငွေ':'ချေးပေးငွေ'} - ${name}`,today,'အကြွေးစာရင်း');e.target.reset();save()});
-  $('debtList').addEventListener('submit',e=>{const f=e.target.closest('[data-pay-form]');if(!f)return;e.preventDefault();const d=state.debts.find(x=>x.id===f.dataset.payForm);if(!d)return;const amount=Number(new FormData(f).get('amount')),remaining=Number(d.amount)-Number(d.paid||0);if(!Number.isFinite(amount)||amount<=0||amount>remaining){alert('ပေးချေငွေပမာဏကို ပြန်စစ်ပါ။');return}d.paid=Number(d.paid||0)+amount;addTx(d.type==='owe'?'expense':'income',amount,d.type==='owe'?`အကြွေးဆပ် - ${d.name}`:`အကြွေးပြန်ရ - ${d.name}`,today,'အကြွေးပေးချေ');save()});
-  $('transactionList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-tx]');if(b&&confirm('ဤငွေစာရင်းမှတ်တမ်းကို ဖျက်မလား?')){state.transactions=state.transactions.filter(t=>t.id!==b.dataset.deleteTx);save()}});
-  $('debtList').addEventListener('click',e=>{const b=e.target.closest('[data-delete-debt]');if(b&&confirm('ဤအကြွေးစာရင်းကို ဖျက်မလား?')){state.debts=state.debts.filter(d=>d.id!==b.dataset.deleteDebt);save()}});
-  $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),...state},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`budget-backup-${today}.json`;a.click();URL.revokeObjectURL(a.href)});
-  $('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.transactions)||!Array.isArray(data.debts))throw new Error('invalid');if(confirm('ဒေတာသွင်းခြင်းသည် လက်ရှိမှတ်တမ်းများကို အစားထိုးပါမည်။ ဆက်လုပ်မလား?')){state={transactions:data.transactions,debts:data.debts};save()}}catch{alert('JSON backup ဖိုင် မှန်ကန်မှုမရှိပါ။')}e.target.value=''});
-  render();
-})();
+  const max = Math.max(1, ...data.flatMap(d => [d.inc, d.out]));
+  const tr = $('#trend'); tr.innerHTML = '';
+  data.forEach((d, idx) => {
+    const c = document.createElement('div'); c.className = 'tcol' + (idx === 5 ? ' cur' : '');
+    const bars = document.createElement('div'); bars.className = 'tbars';
+    [['a', d.inc], ['b', d.out]].forEach(([cls, v]) => {
+      const i = document.createElement('i'); i.className = cls; i.style.height = Math.round(v / max * 100) + 'px'; i.title = v.toLocaleString('en-US'); bars.appendChild(i);
+    });
+    const lb = document.createElement('span'); lb.textContent = d.m + ' လ';
+    c.append(bars, lb); tr.appendChild(c);
+  });
+  const cur = data[5], prev = data[4];
+  const now = new Date(), isNow = now.getFullYear() === y && now.getMonth() + 1 === mo;
+  const dd = isNow ? now.getDate() : new Date(y, mo, 0).getDate();
+  $('#kAvg').textContent = cur.out ? fmt(Math.round(cur.out / dd)) : '-';
+  $('#kSave').textContent = cur.inc ? Math.round((cur.inc - cur.out) / cur.inc * 100) + '%' : '-';
+  const by = {};
+  items.filter(i => i.type === 'out' && i.date.startsWith(ym(y, mo))).forEach(i => by[i.cat] = (by[i.cat] || 0) + i.amount);
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
+  $('#kTop').textContent = top ? top[0] : '-';
+  $('#kCmp').textContent = prev.out ? (cur.out >= prev.out ? '+' : '−') + Math.abs(Math.round((cur.out - prev.out) / prev.out * 100)) + '%' : '-';
+}
+
+let bkType = 'out', debtKeys = [];
+const PAL = ['#2F8F83','#D1495B','#EDAE49','#5B7DB1','#8E6BBF','#66A182','#E07A5F','#4C6A92','#B5838D','#7A9E3F'];
+const catColor = (t, c) => { const i = t === 'debt' ? debtKeys.indexOf(c) : CATS[t].indexOf(c); return i < 0 ? '#8A9794' : PAL[i % PAL.length]; };
+function debtTot(){
+  const o = debts.filter(d => left(d) > 0), s = dir => o.filter(d => d.dir === dir).reduce((a, d) => a + left(d), 0);
+  return 'ရရန် ' + fmt(s('lend')) + ' · ပေးရန် ' + fmt(s('borrow')) + ' · လနဲ့မဆိုင်ဘဲ ကျန်ငွေအားလုံးကို ပြထားသည်';
+}
+function renderBreak(){
+  const m = $('#month').value;
+  const by = {};
+  if (bkType === 'debt') debts.filter(d => left(d) > 0).forEach(d => { const k = d.name + (d.dir === 'lend' ? ' (ရရန်)' : ' (ပေးရန်)'); by[k] = (by[k] || 0) + left(d); });
+  else items.filter(i => i.type === bkType && i.date.startsWith(m)).forEach(i => by[i.cat] = (by[i.cat] || 0) + i.amount);
+  const rows = Object.entries(by).sort((a, b) => b[1] - a[1]), tot = rows.reduce((a, r) => a + r[1], 0);
+  debtKeys = rows.map(r => r[0]);
+  const bar = $('#bkBar'), ul = $('#bkList'); bar.innerHTML = ''; ul.innerHTML = '';
+  $('#bkTot').textContent = bkType === 'debt' ? debtTot() : tot ? 'စုစုပေါင်း ' + fmt(tot) : '';
+  if (!rows.length && bkType === 'debt'){ ul.innerHTML = '<li class="empty">ကျန်အကြွေး မရှိပါ။</li>'; $('#bkTot').textContent = ''; return; }
+  if (!rows.length){ ul.innerHTML = '<li class="empty">ဤလအတွက် မှတ်တမ်း မရှိသေးပါ။</li>'; return; }
+  rows.forEach(([c, v]) => {
+    const seg = document.createElement('i'); seg.style.width = (v / tot * 100) + '%'; seg.style.background = catColor(bkType, c); seg.title = c; bar.appendChild(seg);
+    const li = document.createElement('li');
+    const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = catColor(bkType, c);
+    const n = document.createElement('span'); n.textContent = c;
+    const p = document.createElement('span'); p.className = 'sub'; p.textContent = Math.round(v / tot * 100) + '%';
+    const a = document.createElement('span'); a.className = 'amt'; a.textContent = v.toLocaleString('en-US');
+    li.append(sw, n, p, a); ul.appendChild(li);
+  });
+}
+document.querySelectorAll('.bseg button').forEach(b => b.onclick = () => {
+  bkType = b.dataset.b;
+  document.querySelectorAll('.bseg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderBreak();
+});
+
+function startEdit(id){
+  const it = items.find(x => x.id === id); if (!it) return;
+  editId = id; setType(it.type, it.cat);
+  $('#amount').value = it.amount; $('#date').value = it.date; $('#note').value = it.note || '';
+  $('#formTitle').textContent = 'မှတ်တမ်းကို ပြင်ရန်'; $('#save').textContent = 'ပြင်ပြီး သိမ်းမည်'; $('#cancel').hidden = false;
+  $('#f').scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function toCSV(){
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+  const head = ['ရက်စွဲ','အမျိုးအစား','အမျိုးအစားခွဲ','ပမာဏ','မှတ်ချက်'].map(q).join(',');
+  const body = [...items].sort((a,b) => a.date.localeCompare(b.date)).map(i =>
+    [i.date, i.type === 'in' ? 'ဝင်ငွေ' : 'ထွက်ငွေ', i.cat, i.amount, i.note || ''].map(q).join(','));
+  return [head, ...body].join('\n');
+}
+
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setType(b.dataset.t));
+$('#cancel').onclick = resetForm;
+$('#f').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const amount = Math.round(Number($('#amount').value.replace(/[ ,\s]/g,'')));
+  const date = $('#date').value;
+  if (!amount || amount <= 0){ $('#msg').textContent = 'ပမာဏကို ကိန်းဂဏန်းနဲ့ ထည့်ပါ (0 ထက်ကြီးရမည်)။'; return; }
+  if (!date){ $('#msg').textContent = 'ရက်စွဲ ရွေးပါ။'; return; }
+  const rec = { id: editId || Date.now(), type, amount, date, cat: $('#cat').value, note: $('#note').value.trim() };
+  items = editId ? items.map(x => x.id === editId ? rec : x) : [...items, rec];
+  save(); $('#month').value = date.slice(0,7); resetForm(); render();
+});
+$('#month').addEventListener('change', render);
+$('#csvBtn').onclick = () => {
+  const t = $('#csv'); t.hidden = false; t.value = toCSV(); t.focus(); t.select();
+  try { navigator.clipboard.writeText(t.value); $('#csvBtn').textContent = 'ကူးပြီးပါပြီ'; } catch(e){ $('#csvBtn').textContent = 'စာသားကို ရွေးပြီး ကူးပါ'; }
+};
+
+const DKEY = 'mmk-debts-v1';
+function dload(){ try { const v = JSON.parse(localStorage.getItem(DKEY) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+function dsave(){ try { localStorage.setItem(DKEY, JSON.stringify(debts)); } catch(e){} renderBreak(); }
+let debts = dload(), dType = 'lend', dArmed = null;
+const left = d => d.amount - d.paid;
+function setD(t){ dType = t; document.querySelectorAll('.dseg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === t)); }
+function addMonths(ym, n){ const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) + n; return Math.floor(t / 12) + '-' + pad(t % 12 + 1); }
+function instInfo(d){
+  const lft = left(d), mo = d.monthly.toLocaleString('en-US');
+  if (lft <= 0) return { text: 'လစဉ် ' + mo + ' · ပေးပြီးပါပြီ', late: false };
+  const paidN = Math.floor(d.paid / d.monthly), remain = Math.ceil(lft / d.monthly);
+  const start = d.date.slice(0,7), next = addMonths(start, paidN), last = addMonths(start, paidN + remain - 1);
+  const late = next < todayStr().slice(0,7);
+  return { text: 'လစဉ် ' + mo + ' · ကျန် ' + remain + ' လ' + (d.months ? ' (စုစုပေါင်း ' + d.months + ' လ)' : '') + ' · နောက်ပေးရမည့်လ ' + next + ' · ပြီးဆုံးမည့်လ ' + last + (late ? ' · အချိန်လွန်နေသည်' : ''), late };
+}
+function renderDebts(){
+  const open = debts.filter(d => left(d) > 0);
+  const tot = dir => open.filter(d => d.dir === dir).reduce((a,d) => a + left(d), 0);
+  $('#dIn').textContent = fmt(tot('lend')); $('#dOut').textContent = fmt(tot('borrow'));
+  const ul = $('#dList'); ul.innerHTML = '';
+  if (!debts.length){ ul.innerHTML = '<li class="empty">အကြွေးစာရင်း မရှိသေးပါ။</li>'; return; }
+  [...debts].sort((a,b) => (left(a) <= 0) - (left(b) <= 0) || b.date.localeCompare(a.date)).forEach(d => {
+    const done = left(d) <= 0, lend = d.dir === 'lend';
+    const li = document.createElement('li');
+    const l = document.createElement('div'); l.textContent = d.name + (done ? ' (ပြီးစီး)' : '');
+    const s = document.createElement('div'); s.className = 'sub';
+    s.textContent = (lend ? 'ရရန်' : 'ပေးရန်') + ' · ' + d.date + (d.note ? ' · ' + d.note : '') + ' · စုစုပေါင်း ' + d.amount.toLocaleString('en-US') + ' · ' + (lend ? 'ရပြီး ' : 'ပေးပြီး ') + d.paid.toLocaleString('en-US');
+    l.appendChild(s);
+    if (d.monthly > 0){
+      const info = instInfo(d), inst = document.createElement('div');
+      inst.className = 'sub' + (info.late ? ' od' : ''); inst.textContent = info.text; l.appendChild(inst);
+    }
+    const r = document.createElement('div'); r.className = 'amt ' + (done ? 'sub' : lend ? 'in' : 'out');
+    r.textContent = done ? '0' : left(d).toLocaleString('en-US');
+    const acts = document.createElement('div'); acts.className = 'acts'; acts.style.gridColumn = '1/-1';
+    if (!done){
+      const inp = document.createElement('input'); inp.className = 'pay'; inp.inputMode = 'numeric'; inp.placeholder = 'ပမာဏ'; inp.setAttribute('aria-label', 'ပမာဏ');
+      const add = document.createElement('button'); add.textContent = lend ? 'ပြန်ရငွေ ထည့်မည်' : 'ပြန်ပေးငွေ ထည့်မည်';
+      add.onclick = () => { const v = Math.round(Number(inp.value.replace(/[ ,\s]/g,''))); if (!v || v <= 0){ inp.focus(); return; } d.paid = Math.min(d.amount, d.paid + v); dsave(); renderDebts(); };
+      if (d.monthly > 0){
+        const mp = document.createElement('button'); mp.textContent = lend ? 'ဤလအတွက် ရပြီး' : 'ဤလအတွက် ပေးပြီး';
+        mp.onclick = () => { d.paid = Math.min(d.amount, d.paid + d.monthly); dsave(); renderDebts(); };
+        acts.appendChild(mp);
+      }
+      const all = document.createElement('button'); all.textContent = 'အကုန်ပြီး';
+      all.onclick = () => { d.paid = d.amount; dsave(); renderDebts(); };
+      acts.append(inp, add, all);
+    }
+    const del = document.createElement('button'); del.textContent = dArmed === d.id ? 'သေချာပါသလား? ဖျက်မည်' : 'ဖျက်မည်';
+    del.onclick = () => { if (dArmed === d.id){ debts = debts.filter(x => x.id !== d.id); dArmed = null; dsave(); } else dArmed = d.id; renderDebts(); };
+    acts.appendChild(del);
+    li.append(l, r, acts); ul.appendChild(li);
+  });
+}
+document.querySelectorAll('.dseg button').forEach(b => b.onclick = () => setD(b.dataset.d));
+$('#df').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const name = $('#dName').value.trim(), amount = Math.round(Number($('#dAmount').value.replace(/[ ,\s]/g,'')));
+  if (!name){ $('#dMsg').textContent = 'အမည် ထည့်ပါ။'; return; }
+  if (!amount || amount <= 0){ $('#dMsg').textContent = 'ပမာဏကို ကိန်းဂဏန်းနဲ့ ထည့်ပါ (0 ထက်ကြီးရမည်)။'; return; }
+  const num = id => Math.max(0, Math.round(Number($(id).value.replace(/[ ,\s]/g,''))) || 0);
+  let months = num('#dMonths'), monthly = num('#dMonthly');
+  if (months > 0 && !monthly) monthly = Math.ceil(amount / months);
+  else if (monthly > 0 && !months) months = Math.ceil(amount / monthly);
+  debts.push({ id: Date.now(), dir: dType, name, amount, paid: 0, date: $('#dDate').value || todayStr(), note: $('#dNote').value.trim(), months, monthly });
+  dsave(); $('#dName').value = ''; $('#dAmount').value = ''; $('#dNote').value = ''; $('#dMonths').value = ''; $('#dMonthly').value = ''; $('#dMsg').textContent = ''; renderDebts();
+});
+
+$('#addCat').onclick = () => {
+  const n = $('#newCat').value.trim();
+  if (!n) return;
+  if (!CATS[type].includes(n)){ CATS[type].push(n); saveCats(); }
+  fillCats(n); $('#newCat').value = ''; renderBreak();
+};
+$('#newCat').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); $('#addCat').click(); } });
+items = load();
+$('#month').value = todayStr().slice(0,7);
+$('#dDate').value = todayStr();
+resetForm(); render(); renderDebts();
 </script>
 </body>
 </html>
