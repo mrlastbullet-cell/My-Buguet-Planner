@@ -447,4 +447,52 @@ $('#dDate').value = todayStr();
 resetForm(); render(); renderDebts();
 </script>
 </body>
-</html>
+</html>function exportExcel(){
+  const escapeXml = value => String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+
+  const cell = (value, type = 'String') =>
+    `<Cell><Data ss:Type="${type}">${escapeXml(value)}</Data></Cell>`;
+  const row = cells => `<Row>${cells.join('')}</Row>`;
+
+  const rows = [
+    row(['ရက်စွဲ','အမျိုးအစား','အမျိုးအစားခွဲ','ပမာဏ (ကျပ်)','မှတ်ချက်']
+      .map(value => cell(value)))
+  ];
+
+  [...items]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .forEach(item => rows.push(row([
+      cell(item.date),
+      cell(item.type === 'in' ? 'ဝင်ငွေ' : 'ထွက်ငွေ'),
+      cell(item.cat),
+      cell(item.amount, 'Number'),
+      cell(item.note || '')
+    ])));
+
+  const workbook =
+    `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<?mso-application progid="Excel.Sheet"?>` +
+    `<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ` +
+    `xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">` +
+    `<Worksheet ss:Name="ငွေစာရင်း"><Table>${rows.join('')}</Table></Worksheet>` +
+    `</Workbook>`;
+
+  const blob = new Blob(['\ufeff', workbook], {
+    type: 'application/vnd.ms-excel;charset=utf-8'
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ငွေစာရင်း-${todayStr()}.xls`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('#excelBtn').addEventListener('click', exportExcel);
